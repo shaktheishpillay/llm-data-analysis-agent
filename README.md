@@ -1,49 +1,42 @@
-📊 LLM Data Analysis Agent
+# 📊 LLM Data Analysis Agent
 
-An end-to-end LLM-powered analytics application that allows users to upload a CSV dataset and ask natural-language questions.
-The system automatically inspects the schema, generates SQL, executes queries, and visualizes results — all without the user writing code.
+An end-to-end **LLM-powered analytics application** that allows users to upload a CSV dataset and ask natural-language questions.  
+The system automatically inspects the schema, generates SQL, executes queries, and visualizes results — without the user writing any SQL.
 
-Built as a production-style system using FastAPI, DuckDB, LangChain, Streamlit, and Docker.
+Built as a **production-style system** using FastAPI, DuckDB, LangChain, Streamlit, and Docker.
 
-🚀 Features
+---
 
-📁 Upload CSV datasets dynamically
+## 🚀 Features
 
-🧠 Ask questions in plain English
+- 📁 Upload CSV datasets dynamically
+- 🧠 Ask questions in plain English
+- 🧾 Automatic schema inspection (prevents column hallucination)
+- 🧮 LLM-generated SQL (fully transparent to the user)
+- 📊 Auto-generated charts for aggregations
+- 🔁 Case-insensitive querying (robust to user input)
+- 🐳 Fully containerized using Docker Compose
+- 🧱 Clean API + UI separation
 
-🧾 Automatic schema inspection (no hallucinated columns)
+---
 
-🧮 LLM-generated SQL (shown to the user)
+## 🧠 How It Works
 
-📊 Auto-generated visualizations for aggregations
+1. User uploads a CSV file  
+2. Dataset is loaded into DuckDB  
+3. LLM inspects the table schema  
+4. LLM generates SQL following strict rules  
+5. SQL is executed safely  
+6. Results are:
+   - explained in natural language
+   - returned as tables when applicable
+   - visualized automatically in the UI
 
-🔁 Case-insensitive querying (robust to user input)
+---
 
-🐳 Fully containerized with Docker Compose
+## 🏗️ System Architecture
 
-🧱 Clean API + UI separation
-
-🧠 How It Works (High Level)
-
-User uploads a CSV file
-
-Dataset is loaded into DuckDB
-
-LLM inspects the table schema
-
-LLM generates SQL following strict rules
-
-SQL is executed safely
-
-Results are:
-
-explained in natural language
-
-returned as tables (if applicable)
-
-visualized automatically in the UI
-
-🏗️ Architecture
+```
 ┌────────────┐      ┌────────────┐      ┌────────────┐
 │  Streamlit │ ---> │  FastAPI   │ ---> │  DuckDB    │
 │    (UI)    │      │   (API)    │      │ (Analytics)│
@@ -54,101 +47,103 @@ visualized automatically in the UI
                     │   LLM    │
                     │ (OpenAI) │
                     └──────────┘
+```
 
-🧪 Example Questions
+---
 
-Total sales by country
+## 🧪 Example Questions
 
-Total amount by product
+- Total sales by country  
+- Total amount by product  
+- What is the total amount for Mint Chip Choco sales in the UK?  
+- Top 5 products by revenue  
+- Sales distribution across regions  
 
-What is the total amount for Mint Chip Choco sales in the UK?
+Charts appear automatically when results are tabular.
 
-Top 5 products by revenue
+---
 
-Sales distribution across regions
+## 🛠️ Tech Stack
 
-Charts are rendered automatically when the result is tabular.
+- Frontend: Streamlit  
+- Backend: FastAPI  
+- LLM Orchestration: LangChain  
+- Database: DuckDB  
+- LLM: OpenAI (GPT-4o-mini)  
+- Containerization: Docker & Docker Compose  
 
-🛠️ Tech Stack
+---
 
-Frontend: Streamlit
+## 🐳 Run with Docker (Recommended)
 
-Backend: FastAPI
+### Prerequisites
+- Docker
+- Docker Compose
 
-LLM Orchestration: LangChain
-
-Database: DuckDB
-
-LLM: OpenAI (GPT-4o-mini)
-
-Containerization: Docker & Docker Compose
-
-🐳 Running with Docker (Recommended)
-Prerequisites
-
-Docker
-
-Docker Compose
-
-Start the app
+### Start the app
+```bash
 docker compose up --build
+```
 
-Access
+### Access
+- UI: http://localhost:8501  
+- API Docs: http://localhost:8000/docs  
 
-UI: http://localhost:8501
+---
 
-API Docs: http://localhost:8000/docs
+## 🧑‍💻 Local Development
 
-🧑‍💻 Local Development (Optional)
+```bash
 python -m venv daa-env
 source daa-env/bin/activate
 pip install -r requirements.txt
-
+```
 
 Run API:
-
+```bash
 uvicorn api.main:app --reload
-
+```
 
 Run UI:
-
+```bash
 streamlit run ui/app.py
+```
 
-🔐 Environment Variables
+---
 
-Create a .env file in the root:
+## 🔐 Environment Variables
 
+Create a `.env` file in the project root:
+
+```env
 OPENAI_API_KEY=your_api_key_here
+```
 
+The `.env` file is excluded from version control.
 
-.env is excluded from version control.
+---
 
-📌 Design Decisions
+## 📌 Design Decisions
 
-DuckDB for fast, in-process analytics
+- DuckDB for fast in-process analytics
+- Schema-first prompting to prevent SQL hallucination
+- Strict agent rules to enforce correct numeric aggregation
+- Backend-driven visualization (no LLM chart formatting)
+- Docker-first setup for reproducibility
 
-Schema-first prompting to avoid SQL hallucinations
+---
 
-Strict agent rules to prevent incorrect aggregations
+## 📈 Future Improvements
 
-Backend-driven charts (no LLM formatting)
+- User authentication
+- Dataset profiling summaries
+- Saved query history
+- Multi-dataset support
+- Cloud deployment (AWS / GCP)
 
-Docker-first setup for reproducibility
+---
 
-📈 Future Improvements
-
-User authentication
-
-Dataset profiling summaries
-
-Saved query history
-
-Multi-dataset support
-
-Cloud deployment (AWS / GCP)
-
-
-👤 Author
+## 👤 Author
 
 Shaktheish Pillay
 LLM / Data / Backend Engineering
